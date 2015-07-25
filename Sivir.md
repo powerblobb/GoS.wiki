@@ -1,9 +1,8 @@
-
     require('Inspired')
 
-    AddInfo("Info1", "Sivir")
+    AddInfo("Sivir", "Sivir")
     AddButton("Q", "Use [Q] in Combo", true)
-    AddButton("E", "Use [E] in Combo", true)
+    AddButton("W", "Use [W] in Combo", true)
     AddKey("Combo", "Do Combo", string.byte(" "))
     AddKey("LastHit", "Do LastHit", string.byte("X"))
     AddKey("LaneClear", "Do LaneClear", string.byte("V"))
@@ -25,11 +24,11 @@
 			end
 		end
 		
-	    	if CanUseSpell(myHero, _E) == READY and GetButtonValue("E") then
-			if ValidTarget(target, GetCastRange(myHero, _E)) then
-				local EPred = GetPredictionForPlayer(myHeroPos, target, GetMoveSpeed(target), 1600, 250, GetCastRange(myHero, _Q), 80, false, true)			
-				if EPred.HitChance == 1 then
-					CastSkillShot(_E, EPred.PredPos.x, EPred.PredPos.y, EPred.PredPos.z)
+	    	if CanUseSpell(myHero, _W) == READY and GetButtonValue("W") then
+			if ValidTarget(target, GetCastRange(myHero, _W)) then
+				local WPred = GetPredictionForPlayer(myHeroPos, target, GetMoveSpeed(target), 1600, 250, GetCastRange(myHero, _Q), 80, false, true)			
+				if WPred.HitChance == 1 then
+					CastSkillShot(_W, WPred.PredPos.x, WPred.PredPos.y, WPred.PredPos.z)
 				end
 			end
 		end
